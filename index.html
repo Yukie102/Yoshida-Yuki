@@ -359,6 +359,19 @@ function setAvatar(list){
   const next=()=>{const u=src.shift();if(!u)return;const i=new Image();i.alt='Foto profil TikTok';i.referrerPolicy='no-referrer';i.onload=()=>$('ttAvatar').replaceChildren(i);i.onerror=next;i.src=u};
   next();
 }
+function showEmbed(){
+  if($('ttEmbed'))return;
+  const q=document.createElement('blockquote');
+  q.id='ttEmbed';q.className='tiktok-embed';
+  q.setAttribute('cite','https://www.tiktok.com/@'+TIKTOK_USER);
+  q.dataset.uniqueId=TIKTOK_USER;q.dataset.embedType='creator';
+  q.style.cssText='max-width:720px;min-width:288px;margin:10px auto 0';
+  q.innerHTML='<section></section>';
+  $('ttCard').after(q);
+  const sc=document.createElement('script');sc.async=true;sc.src='https://www.tiktok.com/embed.js';
+  document.body.appendChild(sc);
+  $('ttCard').querySelector('.tt-stats').style.display='none';
+}
 async function load(){
   if(TIKTOK_USER==='USERNAME_KAMU'){$('ttStatus').textContent='Username TikTok belum diisi';return}
   if(busy||document.hidden||!$('developer').classList.contains('active')&&last)return;
@@ -377,7 +390,9 @@ async function load(){
     last=new Date().toLocaleTimeString('id-ID');
     $('ttStatus').textContent='Diperbarui '+last;
   }catch(e){
-    $('ttStatus').textContent=last?'Gagal memperbarui, data terakhir '+last:'Data TikTok belum bisa dimuat';
+    console.warn('TikTok:',e);
+    if(!last)showEmbed();
+    $('ttStatus').textContent=last?'Gagal memperbarui, data terakhir '+last:'Statistik ditampilkan lewat widget resmi TikTok';
   }finally{busy=false}
 }
 if(TIKTOK_USER!=='USERNAME_KAMU')$('ttLink').href='https://www.tiktok.com/@'+TIKTOK_USER;
