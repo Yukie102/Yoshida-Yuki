@@ -51,15 +51,16 @@ body.light.wallpaper{background-image:linear-gradient(#f5f9ffb8,#eaf2ffcc),var(-
 .hero-detail{display:none;margin-top:15px;padding:15px;border:1px solid #42648b;background:linear-gradient(145deg,#142945,#0e1b30);border-radius:17px}.hero-detail.show{display:block}.hero-detail h3{margin:0 0 4px;font-size:17px}.hero-detail p{font-size:11px;color:var(--muted);margin:0 0 13px}.skin-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.skin-tab{border:1px solid var(--line);background:#0c1a2e;color:#a9bbd4;border-radius:10px;padding:10px 5px;font-size:10px;line-height:1.3;min-height:48px;cursor:pointer}.skin-tab.active{background:#24538b;color:white;border-color:#67a5ef}.skin-status{margin-top:12px;border:1px dashed #46648a;border-radius:12px;padding:17px 12px;text-align:center;background:#0b192c}.skin-status strong{display:block;font-size:14px;color:var(--blue2);margin-bottom:5px}.skin-status span{font-size:10px;color:var(--muted);line-height:1.5}.directory-note{font-size:10px;color:var(--muted);line-height:1.5;margin:12px 2px}
 @media(max-width:360px){.hero-grid{grid-template-columns:1fr}.skin-tab{font-size:9px}}
 
-body:not(.admin) #addBtn{visibility:hidden}body:not(.admin) #editBtn,body:not(.admin) .admin-only{display:none}
+#addBtn .ico-search{display:none;width:24px;height:24px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+body:not(.admin) #addBtn .ico-search{display:block}body:not(.admin) #addBtn .ico-plus{display:none}body:not(.admin) #editBtn,body:not(.admin) .admin-only{display:none}
+.social{display:block;text-decoration:none;color:var(--blue2);font-size:13px;padding:11px 0;border-top:1px solid var(--line)}.social:first-of-type{border-top:0}.social span{text-decoration:underline;display:block;margin-top:2px;color:var(--blue2);font-size:12px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <main class="app">
  <div class="top"><div class="brand">YUKI · GAME SCRIPT BROWSER</div><div class="avatar" id="avatar">❄️</div></div>
  <section id="home" class="page active">
-  <h1>Hi Yuki!</h1><div class="hello-line"></div><p class="sub">Temukan, simpan, dan kelola koleksi game script kamu.</p>
-  <div class="event"><div class="event-row"><div class="event-icon" id="eventIcon">🎄</div><div><b id="eventTitle">Christmas Season</b><small id="eventDesc">Nuansa spesial mengikuti kalender.</small></div><span class="event-tag" id="eventTag">SEASONAL</span></div></div>
+  <h1>Hi Yuki!</h1><p id="greeting" style="margin:0 0 9px;font-size:16px;font-weight:700;color:var(--blue2)"></p><div class="hello-line"></div><p class="sub">Temukan, simpan, dan kelola koleksi game script kamu.</p>
   <div class="panel admin-only" style="margin:0 0 19px"><h3>Tambah link</h3><p>Tempel link SFL, SafeFile, Sfile, atau lainnya, boleh diawali nama script. Satu baris untuk satu link.</p>
    <textarea class="field" id="sflInput" rows="2" style="min-height:64px;margin-top:10px" placeholder="Kagura Cherry Witch https://sfl.gl/xxxxx"></textarea>
    <button class="primary" id="sflAdd">Tambahkan ke daftar</button></div>
@@ -87,20 +88,19 @@ body:not(.admin) #addBtn{visibility:hidden}body:not(.admin) #editBtn,body:not(.a
   <div class="section-head"><h2>Script Tersimpan</h2><small id="savedCount"></small></div>
   <div class="search-wrap"><input id="searchAll" class="search" style="padding-left:15px" placeholder="Cari script tersimpan..."></div><div class="cards" id="allScripts"></div>
 </section>
- <section id="developer" class="page"><h1>Developer</h1><div class="hello-line"></div><p class="intro">Informasi dan catatan pengembangan Yuki Script Browser.</p><div class="panel"><h3>Login admin</h3><p id="authInfo">Menghubungkan ke database...</p>
+ <section id="developer" class="page"><h1 id="devTitle" style="user-select:none;-webkit-user-select:none;touch-action:manipulation">Developer</h1><div class="hello-line"></div><div class="panel"><h3>Ikuti Yuki</h3><a class="social" href="https://saweria.co/YoshidaYuki" target="_blank" rel="noopener"><b>Dukung Yuki (Saweria)</b></a><a class="social" href="https://discord.gg/8t9uPHqu6" target="_blank" rel="noopener"><b>Discord Server</b></a><a class="social" href="https://tiktok.com/@yukilomlie" target="_blank" rel="noopener"><b>TikTok</b></a><a class="social" href="https://youtube.com/@yukilonelys" target="_blank" rel="noopener"><b>YouTube</b></a><a class="social" href="https://wa.me/6285250247763" target="_blank" rel="noopener"><b>WhatsApp</b></a><a class="social" href="https://whatsapp.com/channel/0029VbEnfF2JkK77mHApPB1E" target="_blank" rel="noopener"><b>Saluran WhatsApp</b></a></div><p class="intro" style="margin-top:16px;font-size:11px">All game assets and property in video or file by Shanghai Moonton Technology Co., Ltd. Moonton./上海沐瞳科技有限公司© Moonton.</p><div class="panel" id="adminPanel" hidden><h3>Login admin</h3><p id="authInfo">Menghubungkan ke database...</p>
  <div id="loginBox"><input class="field" id="authEmail" type="email" placeholder="Email admin" autocomplete="username" style="margin-top:10px"><input class="field" id="authPass" type="password" placeholder="Password" autocomplete="current-password"><button class="primary" id="loginBtn">Masuk</button></div>
- <button class="secondary" id="importBtn" style="display:none">Unggah script lama dari HP ini</button><button class="secondary" id="logoutBtn" style="display:none">Keluar</button></div><div class="panel"><h3>Game Script Library</h3><p>Browser ini adalah pengelola koleksi script. Kamu bisa menyimpan kode, menambahkan nama hero, kategori, dan catatan versi.</p></div><div class="panel"><h3>Catatan penggunaan</h3><p>Script tersimpan di penyimpanan lokal browser perangkat ini. Pastikan kode yang kamu gunakan berasal dari sumber tepercaya dan sesuai aturan game.</p></div></section>
- <section id="tampilan" class="page"><h1>Tampilan</h1><div class="hello-line"></div><p class="intro">Atur tema, event kalender, dan wallpaper browser sesuai seleramu.</p>
-  <div class="setting-row"><span>Tema event otomatis</span><button class="switch on" id="eventToggle" role="switch" aria-checked="true" aria-label="Tema event otomatis"></button></div>
+ <button class="secondary" id="importBtn" style="display:none">Unggah script lama dari HP ini</button><button class="secondary" id="logoutBtn" style="display:none">Keluar</button></div></section>
+ <section id="tampilan" class="page"><h1>Tampilan</h1><div class="hello-line"></div><p class="intro">Atur tema dan wallpaper browser sesuai seleramu.</p>
+  <div class="panel"><h3>Fugue No.123</h3><p>Volume: <span id="volText"></span></p><input type="range" id="volume" min="0" max="100" aria-label="Volume musik" style="width:100%;margin:12px 0;accent-color:var(--blue)"><button class="secondary" id="musicBtn">Putar musik</button><audio id="bgm" src="musik.mp3" loop preload="none"></audio></div>
   <div class="panel"><h3>Mode tampilan</h3><p>Gelap menggunakan biru, hitam, dan putih. Terang menggunakan biru dan putih.</p><div class="mode-picks"><button class="mode-btn active" id="darkMode">☾ Mode gelap</button><button class="mode-btn" id="lightMode">☀ Mode terang</button></div></div>
   <div class="panel"><h3>Custom tampilan</h3><p>Unggah foto untuk menjadikannya wallpaper latar belakang Yuki.</p><label class="upload-wall" for="wallpaperFile">＋ Unggah foto wallpaper</label><input type="file" id="wallpaperFile" accept="image/*" hidden><div class="wall-preview" id="wallPreview">Belum ada wallpaper khusus</div><button class="secondary" id="clearWallpaper">Hapus wallpaper</button></div>
-  <div class="panel" id="eventPanel"><h3>Event saat ini</h3><p id="eventSettings">Tema event akan menyesuaikan tanggal perangkat.</p></div>
  </section>
 </main>
 <nav class="bottom" aria-label="Navigasi">
  <button class="nav active" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
  <button class="nav" data-page="script"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l5 5v13H7z"/><path d="M15 3v6h5M10 14h7M10 17h7"/></svg>Script</button>
- <button class="plus" id="addBtn" aria-label="Tambah script">+</button>
+ <button class="plus" id="addBtn" aria-label="Cari script"><span class="ico-plus">+</span><svg class="ico-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
  <button class="nav" data-page="developer"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg>Developer</button>
  <button class="nav" data-page="tampilan"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>Tampilan</button>
 </nav>
@@ -116,11 +116,8 @@ body:not(.admin) #addBtn{visibility:hidden}body:not(.admin) #editBtn,body:not(.a
 </div></div><div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
-const starter=[
- {name:"Kagura — Skin Script",category:"Mobile Legends",desc:"Koleksi / catatan skin Kagura",code:"// Kagura — Skin Script\\n// Tempel kode script milikmu di sini.\\n// Catatan: browser ini menyimpan dan mengelola script, bukan menjalankannya.",},
- {name:"Hayabusa — Skin Script",category:"Mobile Legends",desc:"Koleksi / catatan skin Hayabusa",code:"// Hayabusa — Skin Script\\n// Tempel kode script milikmu di sini.\\n// Catatan: browser ini menyimpan dan mengelola script, bukan menjalankannya."}
-];
-let scripts;try{const saved=JSON.parse(localStorage.getItem("yukiGameScripts"));scripts=Array.isArray(saved)?saved:starter.slice()}catch(e){scripts=starter.slice()}
+const starter=[];
+let scripts;try{const saved=JSON.parse(localStorage.getItem("yukiGameScripts"));scripts=Array.isArray(saved)?saved.filter(s=>!String(s.code).includes("Tempel kode script milikmu")):starter.slice()}catch(e){scripts=starter.slice()}
 let activeFilter="Semua",editingIndex=null,openedIndex=null,selectedHero=null,selectedSkin="Custom Skin";
 const heroRoster=["Aamon","Akai","Aldous","Alice","Alpha","Alucard","Angela","Argus","Arlott","Atlas","Aulus","Aurora","Badang","Balmond","Bane","Barats","Baxia","Beatrix","Belerick","Benedetta","Brody","Bruno","Carmilla","Cecilion","Chang'e","Chip","Chou","Cici","Claude","Clint","Cyclops","Diggie","Dori","Dyrroth","Edith","Esmeralda","Estes","Eudora","Fanny","Faramis","Floryn","Franco","Fredrinn","Freya","Gatotkaca","Gloo","Gord","Granger","Grock","Guinevere","Gusion","Hanabi","Hanzo","Harith","Harley","Hayabusa","Helcurt","Hilda","Hirara","Hylos","Irithel","Ixia","Jawhead","Johnson","Joy","Julian","Kadita","Kagura","Kaja","Kalea","Karina","Karrie","Khaleed","Khufra","Kimmy","Lancelot","Lapu-Lapu","Layla","Leomord","Lesley","Ling","Lolita","Lukas","Lunox","Luo Yi","Lylia","Marcel","Martis","Masha","Mathilda","Melissa","Minotaur","Minsitthar","Miya","Moskov","Nana","Natalia","Natan","Nolan","Novaria","Obsidia","Odette","Paquito","Pharsa","Phoveus","Popol and Kupa","Rafaela","Roger","Ruby","Saber","Selena","Silvanna","Sora","Sun","Suyou","Terizla","Thamuz","Tigreal","Uranus","Vale","Valentina","Valir","Vexana","Wanwan","X.Borg","Xavier","Yi Sun-shin","Yin","Yu Zhong","Yve","Zetian","Zhask","Zhuxin","Zilong"];
 
@@ -154,7 +151,7 @@ function openScript(i){const s=scripts[i];if(!s)return;openedIndex=i;if(!$("home
 function openModal(i=null){editingIndex=i;const s=i===null?null:scripts[i];$("modalTitle").textContent=s?"Edit Game Script":"Tambah Game Script";$("gameName").value=s?.name||"";$("gameHero").value=s?.hero||selectedHero||heroRoster[0];$("gameSkinType").value=s?.skinType||selectedSkin||"Custom Skin";$("gameCategory").value=s?.category||"Mobile Legends";$("gameDesc").value=s?.desc||"";$("gameCode").value=s?.code||"";$("gameLink").value=s?.link||"";$("deleteBtn").style.display=s?"block":"none";$("modalBg").classList.add("show");$("gameName").focus()}
 function closeModal(){$("modalBg").classList.remove("show")}
 document.querySelectorAll(".nav").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n===btn));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.page));if(btn.dataset.page==="script")renderList("allScripts",$("searchAll").value);}));
-$("addBtn").addEventListener("click",()=>openModal());$("closeModal").addEventListener("click",closeModal);$("modalBg").addEventListener("click",e=>{if(e.target===$("modalBg"))closeModal()});
+$("addBtn").addEventListener("click",()=>{if(document.body.classList.contains("admin")){openModal();return}document.querySelector('.nav[data-page="home"]').click();$("search").focus({preventScroll:true});$("search").scrollIntoView({behavior:"smooth",block:"center"})});$("closeModal").addEventListener("click",closeModal);$("modalBg").addEventListener("click",e=>{if(e.target===$("modalBg"))closeModal()});
 $("saveBtn").addEventListener("click",()=>{const name=$("gameName").value.trim(),code=$("gameCode").value.trim(),raw=$("gameLink").value.trim(),link=cleanLink(raw);if(raw&&!link){toast("Format link tidak valid.");$("gameLink").focus();return}if(!name){toast("Masukkan nama script atau hero.");$("gameName").focus();return}if(!code&&!link){toast("Isi script atau catatannya dulu.");$("gameCode").focus();return}const item={name,hero:$("gameHero").value,skinType:$("gameSkinType").value,category:$("gameCategory").value,desc:$("gameDesc").value.trim(),code,link};if(editingIndex===null)scripts.unshift(item);else scripts[editingIndex]={...scripts[editingIndex],...item};persist();render();if(selectedHero)updateSkinStatus();closeModal();$("detail").classList.remove("show");toast(editingIndex===null?"Script berhasil ditambahkan":"Script berhasil diperbarui");});
 $("deleteBtn").addEventListener("click",()=>{if(editingIndex===null)return;if(!confirm("Hapus script ini dari koleksi?"))return;scripts.splice(editingIndex,1);persist();render();$("detail").classList.remove("show");closeModal();toast("Script dihapus");});
 $("copyBtn").addEventListener("click",async()=>{if(openedIndex===null)return;const value=scripts[openedIndex]?.code||scripts[openedIndex]?.link||"";try{await navigator.clipboard.writeText(value);toast("Isi script berhasil disalin")}catch(e){const ta=document.createElement("textarea");ta.value=value;document.body.append(ta);ta.select();try{document.execCommand("copy");toast("Isi script berhasil disalin")}catch(err){toast("Tidak bisa menyalin otomatis")}ta.remove()}});
@@ -162,37 +159,20 @@ $("editBtn").addEventListener("click",()=>{if(openedIndex!==null)openModal(opene
 $("search").addEventListener("input",render);$("searchAll").addEventListener("input",()=>renderList("allScripts",$("searchAll").value));$("heroSearch").addEventListener("input",renderHeroes);
 $("skinTabs").addEventListener("click",e=>{const b=e.target.closest("[data-skin]");if(!b)return;selectedSkin=b.dataset.skin;updateSkinStatus()});
 $("filters").addEventListener("click",e=>{const btn=e.target.closest("[data-filter]");if(!btn)return;activeFilter=btn.dataset.filter;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c===btn));renderList("scriptList",$("search").value,activeFilter)});
-const eventToggle=$("eventToggle");
-let eventEnabled=localStorage.getItem("yuki_event_enabled")!=="false";
 let displayMode=localStorage.getItem("yuki_display_mode")||"dark";
 let wallpaper=localStorage.getItem("yuki_wallpaper")||"";
 function applyAppearance(){
- if(eventEnabled)setEvent();else document.body.classList.remove("christmas","mothers","valentine","halloween");
  document.body.classList.toggle("light",displayMode==="light");
  $("darkMode").classList.toggle("active",displayMode==="dark");$("lightMode").classList.toggle("active",displayMode==="light");
- eventToggle.classList.toggle("on",eventEnabled);eventToggle.setAttribute("aria-checked",String(eventEnabled));
- $("eventPanel").style.display=eventEnabled?"":"none";
- const card=document.querySelector("#home .event");if(card)card.style.display=eventEnabled?"":"none";
  document.body.classList.toggle("wallpaper",!!wallpaper);
  if(wallpaper)document.body.style.setProperty("--wallpaper",`url("${wallpaper}")`);else document.body.style.removeProperty("--wallpaper");
  $("wallPreview").style.backgroundImage=wallpaper?`url("${wallpaper}")`:"";
  $("wallPreview").textContent=wallpaper?"Wallpaper aktif":"Belum ada wallpaper khusus";
 }
-eventToggle.addEventListener("click",()=>{eventEnabled=!eventEnabled;localStorage.setItem("yuki_event_enabled",String(eventEnabled));applyAppearance()});
 $("darkMode").addEventListener("click",()=>{displayMode="dark";localStorage.setItem("yuki_display_mode",displayMode);applyAppearance()});
 $("lightMode").addEventListener("click",()=>{displayMode="light";localStorage.setItem("yuki_display_mode",displayMode);applyAppearance()});
 $("wallpaperFile").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith("image/")){toast("Pilih file foto atau gambar.");return}if(f.size>5*1024*1024){toast("Ukuran foto maksimal 5 MB.");return}const r=new FileReader();r.onload=()=>{wallpaper=r.result;try{localStorage.setItem("yuki_wallpaper",wallpaper);applyAppearance();toast("Wallpaper berhasil diganti")}catch(err){wallpaper="";toast("Foto terlalu besar untuk penyimpanan browser.")}};r.readAsDataURL(f)});
 $("clearWallpaper").addEventListener("click",()=>{wallpaper="";localStorage.removeItem("yuki_wallpaper");$("wallpaperFile").value="";applyAppearance();toast("Wallpaper dikembalikan ke bawaan")});
-function setEvent(){const d=new Date(),m=d.getMonth()+1,day=d.getDate();let event={key:"",icon:"❄️",title:"Yuki Seasonal",desc:"Tema biru, hitam, dan putih tetap aktif.",tag:"BLUE THEME"};document.body.classList.remove("christmas","mothers","valentine","halloween");
- const secondSundayMay=m===5&&d.getDay()===0&&day>=8&&day<=14;
- if(m===12&&day===22){event={key:"mothers",icon:"💐",title:"Hari Ibu Indonesia",desc:"Terima kasih untuk semua kasih sayang ibu.",tag:"HARI IBU"};document.body.classList.add("mothers")}
- else if(secondSundayMay){event={key:"mothers",icon:"💐",title:"Mother’s Day",desc:"Hari Ibu · tema biru lembut dan elegan.",tag:"MOTHER’S DAY"};document.body.classList.add("mothers")}
- else if(m===12&&day>=20&&day<=26){event={key:"christmas",icon:"🎄",title:"Christmas Season",desc:"Snowfall vibes · Blue Christmas edition",tag:"CHRISTMAS"};document.body.classList.add("christmas")}
- else if((m===12&&day>=27)||(m===1&&day<=2)){event={key:"christmas",icon:"🎆",title:"New Year Celebration",desc:"Awali tahun baru dengan tampilan spesial.",tag:"NEW YEAR"};document.body.classList.add("christmas")}
- else if(m===2&&day>=7&&day<=14){event={key:"valentine",icon:"💙",title:"Valentine Season",desc:"Aksen biru romantis untuk hari spesial.",tag:"VALENTINE"};document.body.classList.add("valentine")}
- else if(m===10&&day>=24&&day<=31){event={key:"halloween",icon:"🌙",title:"Halloween Night",desc:"Nuansa malam misterius dengan aksen biru.",tag:"HALLOWEEN"};document.body.classList.add("halloween")}
- else if(m===8&&day===17){event={key:"",icon:"🇮🇩",title:"Hari Kemerdekaan",desc:"Dirgahayu Indonesia · tetap dalam palet biru.",tag:"17 AGUSTUS"}}
- $("eventIcon").textContent=event.icon;$("eventTitle").textContent=event.title;$("eventDesc").textContent=event.desc;$("eventTag").textContent=event.tag;$("avatar").textContent=event.icon;$("eventSettings").textContent=event.title+" — "+event.desc+" Event dipilih otomatis berdasarkan tanggal perangkat."}
 $("gameHero").replaceChildren(...heroRoster.map(name=>{const o=document.createElement("option");o.value=name;o.textContent=name;return o}));
 function cleanLink(v){try{const u=new URL(/^https?:\/\//i.test(v)?v:"https://"+v);if(!/^https?:$/.test(u.protocol)||!u.hostname.includes(".")||/\s/.test(v))return "";return u.href}catch(e){return ""}}
 $("linkBtn").addEventListener("click",()=>{const l=cleanLink(scripts[openedIndex]?.link||"");if(l)window.open(l,"_blank","noopener")});
@@ -227,7 +207,21 @@ $("apiBtn").addEventListener("click",async()=>{
  }catch(e){toast("Tidak bisa terhubung. Cek internet, atau browser diblokir Safelinku.")}
  finally{btn.disabled=false;btn.textContent="Buat dan tambahkan"}
 });
-setEvent();applyAppearance();render();
+let taps=0,tapTimer;
+$("devTitle").addEventListener("click",()=>{clearTimeout(tapTimer);tapTimer=setTimeout(()=>taps=0,1500);if(++taps<5)return;taps=0;const p=$("adminPanel");p.hidden=!p.hidden;toast(p.hidden?"Panel admin disembunyikan":"Panel admin dibuka")});
+function greet(){const j=new Date().getHours();$("greeting").textContent="Selamat "+(j>=4&&j<11?"Pagi":j>=11&&j<15?"Siang":j>=15&&j<18?"Sore":"Malam")}
+greet();setInterval(greet,60000);
+const bgm=$("bgm");let musicOn=localStorage.getItem("yuki_music")!=="off";
+const savedVol=localStorage.getItem("yuki_volume");$("volume").value=savedVol===null?50:savedVol;
+function setVol(){const v=Number($("volume").value);bgm.volume=v/100;$("volText").textContent=v+"%";localStorage.setItem("yuki_volume",v)}
+function playMusic(){bgm.play().catch(()=>{})}
+$("volume").addEventListener("input",setVol);setVol();
+bgm.addEventListener("play",()=>$("musicBtn").textContent="Jeda musik");bgm.addEventListener("pause",()=>$("musicBtn").textContent="Putar musik");
+$("musicBtn").addEventListener("click",()=>{musicOn=bgm.paused;localStorage.setItem("yuki_music",musicOn?"on":"off");musicOn?playMusic():bgm.pause()});
+// browser baru mengizinkan suara setelah layar disentuh
+document.addEventListener("click",e=>{if(musicOn&&!e.target.closest("#musicBtn"))playMusic()},{once:true});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)bgm.pause();else if(musicOn)playMusic()});
+applyAppearance();render();
 </script>
 <script type="module">
 const V="https://www.gstatic.com/firebasejs/12.0.0/";
@@ -261,6 +255,7 @@ fs.onSnapshot(col,snap=>{
 au.onAuthStateChanged(auth,user=>{
  isAdmin=user?.email===ADMIN;
  document.body.classList.toggle("admin",isAdmin);
+ $("addBtn").setAttribute("aria-label",isAdmin?"Tambah script":"Cari script");
  $("authInfo").textContent=isAdmin?"Masuk sebagai admin.":"Masuk untuk menambah atau mengubah script.";
  $("loginBox").style.display=user?"none":"";
  $("logoutBtn").style.display=user?"block":"none";
