@@ -322,13 +322,10 @@ $("linkBtn").addEventListener("click",()=>{const l=cleanLink(scripts[openedIndex
 localStorage.removeItem("yuki_sfl_token");
 let taps=0,tapTimer;
 {const h=$("devTitle"),buka=()=>{taps=0;ketuk=[];const a=$("adminPanel");a.hidden=!a.hidden;toast(a.hidden?"Panel admin disembunyikan":"Panel admin dibuka")};
-let ketuk=[],tahan,lama=false;
-h.addEventListener("click",()=>{if(lama){lama=false;return}clearTimeout(tapTimer);const t=Date.now();if(ketuk.length&&t-ketuk[ketuk.length-1]>3000){ketuk=[];taps=0}ketuk.push(t);tapTimer=setTimeout(()=>{taps=0;ketuk=[]},3000);
+let ketuk=[];
+h.addEventListener("click",()=>{clearTimeout(tapTimer);const t=Date.now();if(ketuk.length&&t-ketuk[ketuk.length-1]>3000){ketuk=[];taps=0}ketuk.push(t);tapTimer=setTimeout(()=>{taps=0;ketuk=[]},3000);
 const j=ketuk.slice(1).map((x,i)=>x-ketuk[i]),pola=j.length===4&&j[0]<600&&j[1]<600&&j[2]>=800&&j[3]<600;
 if(pola)return buka();if(j.length&&j[j.length-1]>1500)taps=0;if(++taps>=5)return buka();if(ketuk.length>4)ketuk.shift()});
-h.addEventListener("pointerdown",()=>{lama=false;clearTimeout(tahan);tahan=setTimeout(()=>{lama=true;buka()},3000)});
-for(const e of["pointerup","pointercancel","pointerleave"])h.addEventListener(e,()=>clearTimeout(tahan));
-h.addEventListener("contextmenu",e=>e.preventDefault());
 for(const id of["search","heroSearch","searchAll"])$(id).addEventListener("input",e=>{if(e.target.value.trim().toLowerCase()!=="yukilonelyw.s")return;e.target.value="";e.target.dispatchEvent(new Event("input"));buka()});
 }
 function greet(){const j=new Date().getHours();$("greeting").textContent="Selamat "+(j>=4&&j<11?"Pagi":j>=11&&j<15?"Siang":j>=15&&j<18?"Sore":"Malam")}
