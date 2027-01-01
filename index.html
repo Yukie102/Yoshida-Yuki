@@ -353,7 +353,7 @@ b.textContent=(bahaya?"⚠️ ":"⏱ ")+["Sisa waktu ","Time left ","Natitirang 
 k.textContent=["Waktu hampir habis, simpan unity3d sekarang!","Time is almost up, save your unity3d now!","Malapit nang maubos ang oras, i-save na ang unity3d!"][n];
 i.style.width=Math.max(0,Math.min(100,sisa/(bahaya?3e5:JAM)*100))+"%";doc.body.style.paddingTop=(w.offsetHeight+12)+"px"}
 const JEDA=1750;const bunyi=n=>{for(let i=0;i<n;i++)setTimeout(()=>window.sfx&&window.sfx("salah"),i*JEDA)};
-const atur=()=>{const s=baca(),sisa=s.mulai+JAM-Date.now(),ok=sisa>0,dulu=document.body.classList.contains("tamu");document.body.classList.toggle("tamu",ok);jam.hidden=!ok||isAdmin;
+const atur=()=>{const s=baca(),sisa=s.mulai+JAM-Date.now(),ok=sisa>0,dulu=document.body.classList.contains("tamu");document.body.classList.toggle("tamu",ok);
 tampilWaktu(ok&&!isAdmin,sisa);
 if(ok&&!isAdmin){
 if(sisa<=3e5){
