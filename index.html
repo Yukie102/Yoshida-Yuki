@@ -460,8 +460,18 @@ if(sisa<=3e5){
 if(!s.ingat){localStorage.setItem(kunci,JSON.stringify({...s,ingat:1}));bunyi(3)}}}
 if(dulu&&!ok){if(!isAdmin){if(window.tutupUabe)window.tutupUabe();setTimeout(()=>bunyi(4),600)}toast("Izin 1 jam sudah habis.")}};
 const klaim=async()=>{const m=location.hash.match(/^#uabe=([\w-]{20,})$/);if(!m)return;
-if(baca().kode!==m[1]){try{const d=await fs.getDoc(fs.doc(db,"izin",m[1]));if(!d.exists())throw 0;
-localStorage.setItem(kunci,JSON.stringify({kode:m[1],mulai:Date.now()}));toast("Izin UABE aktif selama 1 jam.")}catch(e){toast("Link sudah kedaluwarsa atau tidak berlaku.")}}
+const s=baca();
+if(s.kode===m[1]){
+if(!s.mulai||Date.now()>=s.mulai+JAM){
+localStorage.removeItem(kunci);
+if(window.tutupUabe)window.tutupUabe();
+toast("Link sudah kedaluwarsa atau tidak berlaku.");
+}else{atur()}
+return;
+}
+try{const d=await fs.getDoc(fs.doc(db,"izin",m[1]));if(!d.exists())throw 0;
+localStorage.setItem(kunci,JSON.stringify({kode:m[1],mulai:Date.now()}));toast("Izin UABE aktif selama 1 jam.");
+}catch(e){toast("Link sudah kedaluwarsa atau tidak berlaku.")}
 atur()};
 const kotak=document.createElement("div");kotak.className="admin-only";
 kotak.innerHTML='<p style="margin:12px 0 4px">Link tamu UABE (ganti tiap 10 menit)</p><input class="field" readonly><button type="button" class="secondary" style="width:100%">Salin link</button><p></p>';
